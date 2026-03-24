@@ -1,0 +1,114 @@
+/* Container */
+.container {
+  position: absolute;
+  top: 0px;
+  left: 256px;
+  width: calc(100vw - 256px);
+  min-width: 1184px;
+  height: 64px;
+  background: #ffffffff; /* white */
+  border-radius: 0px;
+  box-shadow: 0px 2px 4px #00000012, 0px 0px 0px #171a1f00; /* shadow-custom */
+}
+
+/* book */
+.bookIcon {
+  position: absolute;
+  top: 19px;
+  left: 32px;
+  width: 24px;
+  height: 24px;
+  color: #3d7af5ff;
+  stroke: currentColor;
+  fill: none;
+}
+
+.text {
+  position: absolute;
+  top: 17px;
+  left: 64px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  color: #16181dff;
+}
+
+/* Button base */
+.iconButtonSearch,
+.iconButtonBell {
+  position: absolute;
+  top: 13px;
+  width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #16181dff;
+  background: #00000000; /* transparent */
+  opacity: 1;
+  border: none;
+  border-radius: 10px;
+  gap: 0px;
+  cursor: pointer;
+}
+
+.iconButtonSearch {
+  right: 136px;
+}
+
+.iconButtonBell {
+  right: 84px;
+}
+
+.buttonIcon {
+  width: 20px;
+  height: 20px;
+  color: currentColor;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* Hover */
+.iconButtonSearch:hover,
+.iconButtonBell:hover {
+  color: #16181dff;
+  background: #00000000;
+}
+
+/* Pressed */
+.iconButtonSearch:hover:active,
+.iconButtonBell:hover:active {
+  color: #16181dff;
+  background: #00000000;
+}
+
+/* Disabled */
+.iconButtonSearch:disabled,
+.iconButtonBell:disabled {
+  opacity: 0.4;
+}
+
+/* Image */
+.image {
+  position: absolute;
+  top: 13px;
+  right: 32px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+}
+
+/* Line */
+.line {
+  position: absolute;
+  top: 64px;
+  left: 0px;
+  width: 100%;
+  height: 0px;
+  border-width: 1px;
+  border-color: #e0e2e6ff;
+  border-style: solid;
+  transform: rotate(0deg);
+}

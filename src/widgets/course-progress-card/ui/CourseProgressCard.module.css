@@ -1,0 +1,216 @@
+/* Container */
+.container {
+  position: absolute;
+  top: 312px;
+  left: 48px;
+  width: 718px;
+  height: 327px;
+  background: #ffffffff; /* white */
+  border-radius: 12px;
+  box-shadow: 0px 2px 4px #00000012, 0px 0px 0px #171a1f00; /* shadow-custom */
+}
+
+/* Header */
+.headerContainer {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 718px;
+  height: 61px;
+  background: #00000000; /* black */
+  border-radius: 0px;
+}
+
+.headerText {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  color: #16181dff;
+}
+
+.headerLine {
+  position: absolute;
+  top: 61px;
+  left: 0px;
+  width: 718px;
+  height: 0px;
+  border-width: 1px;
+  border-color: #e0e2e6ff;
+  border-style: solid;
+  transform: rotate(0deg);
+}
+
+/* Rows */
+.row1 {
+  position: absolute;
+  top: 61px;
+  left: 0px;
+  width: 718px;
+  height: 89px;
+  background: #ffffffff;
+  border-radius: 0px;
+}
+
+.row2 {
+  position: absolute;
+  top: 150px;
+  left: 0px;
+  width: 718px;
+  height: 89px;
+  background: #ffffffff;
+  border-radius: 0px;
+}
+
+.row3 {
+  position: absolute;
+  top: 239px;
+  left: 0px;
+  width: 718px;
+  height: 88px;
+  background: #ffffffff;
+  border-radius: 0px;
+}
+
+/* Image */
+.image {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 80px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #eef2ff;
+}
+
+/* Course title */
+.courseTitle {
+  position: absolute;
+  top: 16px;
+  left: 112px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: #16181dff;
+}
+
+/* Meta */
+.metaText {
+  position: absolute;
+  top: 56px;
+  left: 112px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #575e6bff;
+}
+
+/* Status icons */
+.statusIconDark {
+  position: absolute;
+  top: 20px;
+  left: 530px;
+  width: 16px;
+  height: 16px;
+  color: #16181dff;
+  stroke: currentColor;
+  fill: none;
+}
+
+.statusIconLock {
+  position: absolute;
+  top: 20px;
+  left: 530px;
+  width: 16px;
+  height: 16px;
+  color: #e05269ff;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* Slider */
+.slider {
+  position: relative;
+  top: 34px;
+  left: 112px;
+  width: 435px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  opacity: 1;
+}
+
+.track {
+  position: absolute;
+  top: 10px;
+  width: 435px;
+  height: 8px;
+  background: #e5edfeff;
+  overflow: hidden;
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.active {
+  position: absolute;
+  left: 0px;
+  height: 8px;
+  background: #3d7af5ff;
+}
+
+/* CTA */
+.cta {
+  position: absolute;
+  top: 26px;
+  left: 562px;
+  width: 140px;
+  height: 36px;
+  background: #3d7af5ff;
+  border-radius: 10px;
+  box-shadow: 0px 2px 4px #3d7af580, 0px 0px 0px #171a1f00; /* shadow-custom */
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ctaText {
+  position: absolute;
+  top: 8px;
+  left: 39px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #ffffffff; /* white */
+}
+
+.buttonIcon {
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  width: 16px;
+  height: 16px;
+  color: #ffffffff;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* Line */
+.rowLine {
+  position: absolute;
+  top: 89px;
+  left: 0px;
+  width: 718px;
+  height: 0px;
+  border-width: 1px;
+  border-color: #e0e2e6ff;
+  border-style: solid;
+  transform: rotate(0deg);
+}

@@ -1,1 +1,3 @@
-// user slice stub
+export const userSlice = {
+	name: 'user',
+} as const

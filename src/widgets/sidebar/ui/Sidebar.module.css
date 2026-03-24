@@ -1,0 +1,250 @@
+/* Container left student dashboard*/
+.container {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 256px;
+  height: 100vh;
+  min-height: 987px;
+  background: #ffffffff; /* white */
+  border-radius: 0px;
+  box-shadow: 0px 2px 4px #00000012, 0px 0px 0px #171a1f00; /* shadow-custom */
+  border-right: 1px solid #e0e2e6ff;
+}
+
+/* Student Dashboard */
+.brand {
+  position: absolute;
+  top: 24px;
+  left: 16px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: #3d7af5ff;
+}
+
+/* Active Dashboard item container */
+.activeItem {
+  position: absolute;
+  top: 84px;
+  left: 16px;
+  width: 223px;
+  height: 36px;
+  background: #f3f4f6ff; /* neutral-200 */
+  border-radius: 12px;
+}
+
+.activeText {
+  position: absolute;
+  top: 8px;
+  left: 40px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #3d7af5ff;
+}
+
+/* house */
+.houseIcon {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: #3d7af5ff;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* book */
+.bookIcon {
+  position: absolute;
+  top: 134px;
+  left: 28px;
+  width: 16px;
+  height: 16px;
+  color: #575e6bff;
+  stroke: currentColor;
+  fill: none;
+}
+
+.coursesText {
+  position: absolute;
+  top: 132px;
+  left: 56px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #575e6bff;
+}
+
+/* graduation-cap */
+.gradIcon {
+  position: absolute;
+  top: 174px;
+  left: 28px;
+  width: 16px;
+  height: 16px;
+  color: #575e6bff;
+  stroke: currentColor;
+  fill: none;
+}
+
+.gradesText {
+  position: absolute;
+  top: 172px;
+  left: 56px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #575e6bff;
+}
+
+/* list-todo */
+.todoIcon {
+  position: absolute;
+  top: 214px;
+  left: 28px;
+  width: 16px;
+  height: 16px;
+  color: #575e6bff;
+  stroke: currentColor;
+  fill: none;
+}
+
+.todoText {
+  position: absolute;
+  top: 212px;
+  left: 56px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #575e6bff;
+}
+
+/* chart-no-axes-column */
+.statsIcon {
+  position: absolute;
+  top: 254px;
+  left: 28px;
+  width: 16px;
+  height: 16px;
+  color: #575e6bff;
+  stroke: currentColor;
+  fill: none;
+}
+
+.statsText {
+  position: absolute;
+  top: 252px;
+  left: 56px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #575e6bff;
+}
+
+/* Container con ở dưới */
+.bottomContainer {
+  position: absolute;
+  top: 296px;
+  left: 0px;
+  width: 255px;
+  height: 109px;
+  background: #00000000; /* black */
+  border-radius: 0px;
+}
+
+.settingsButton {
+  position: absolute;
+  top: 17px;
+  left: 16px;
+  width: 223px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.logoutButton {
+  position: absolute;
+  top: 57px;
+  left: 16px;
+  width: 223px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Line */
+.bottomLine {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 255px;
+  height: 0px;
+  border-width: 1px;
+  border-color: #e0e2e6ff;
+  border-style: solid;
+  transform: rotate(0deg);
+}
+
+/* settings */
+.settingsIcon {
+  position: absolute;
+  top: 27px;
+  left: 28px;
+  width: 16px;
+  height: 16px;
+  color: #575e6bff;
+  stroke: currentColor;
+  fill: none;
+}
+
+.settingsText {
+  position: absolute;
+  top: 25px;
+  left: 56px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #575e6bff;
+}
+
+/* log-out */
+.logoutIcon {
+  position: absolute;
+  top: 67px;
+  left: 28px;
+  width: 16px;
+  height: 16px;
+  color: #575e6bff;
+  stroke: currentColor;
+  fill: none;
+}
+
+.logoutText {
+  position: absolute;
+  top: 65px;
+  left: 56px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #575e6bff;
+}
+
+/* Right divider line */
+.rightLine {
+  display: none;
+}

@@ -1,0 +1,138 @@
+ /* Container (toàn trang) */
+.container {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100vw;
+  height: 100vh;
+  min-width: 1440px;
+  min-height: 987px;
+  background: #ffffffff; /* white */
+  border-radius: 0px;
+}
+
+.main {
+  position: absolute;
+  top: 64px;
+  left: 256px;
+  width: calc(100vw - 256px);
+  height: calc(100vh - 64px - 53px);
+  min-width: 1184px;
+  min-height: 870px;
+  background: #00000000; /* black */
+  border-radius: 0px;
+}
+
+.content {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 100%;
+  min-width: 1184px;
+  min-height: 870px;
+  padding: 24px 32px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.pageTitle {
+  position: absolute;
+  top: 32px;
+  left: 48px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  color: #16181dff;
+}
+
+/* 3 Stats cards */
+.hoursCard {
+  position: absolute;
+  top: 100px;
+  left: 418px;
+  width: 224px;
+  height: 188px;
+  background: #ffffffff;
+  border-radius: 12px;
+  box-shadow: 0px 2px 4px #00000012, 0px 0px 0px #171a1f00;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.completedCard {
+  position: absolute;
+  top: 100px;
+  left: 665px;
+  width: 224px;
+  height: 188px;
+  background: #ffffffff;
+  border-radius: 12px;
+  box-shadow: 0px 2px 4px #00000012, 0px 0px 0px #171a1f00;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.avgCard {
+  position: absolute;
+  top: 100px;
+  right: 48px;
+  left: auto;
+  width: 224px;
+  height: 188px;
+  background: #ffffffff;
+  border-radius: 12px;
+  box-shadow: 0px 2px 4px #00000012, 0px 0px 0px #171a1f00;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Completed card text */
+.completedLabel {
+  position: absolute;
+  top: 48px;
+  left: 38px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #575e6bff;
+}
+
+.completedValue {
+  position: absolute;
+  top: 16px;
+  left: 96px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: #3d7af5ff;
+}
+
+/* Average card text */
+.avgLabel {
+  position: absolute;
+  top: 48px;
+  left: 59px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #575e6bff;
+}
+
+.avgValue {
+  position: absolute;
+  top: 16px;
+  left: 75px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: #3d7af5ff;
+}

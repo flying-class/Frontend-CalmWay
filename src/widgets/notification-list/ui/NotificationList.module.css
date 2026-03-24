@@ -1,0 +1,122 @@
+/* Container */
+.container {
+  position: absolute;
+  top: 312px;
+  right: 48px;
+  left: auto;
+  width: 347px;
+  height: 255px;
+  background: #ffffffff; /* white */
+  border-radius: 12px;
+  box-shadow: 0px 2px 4px #00000012, 0px 0px 0px #171a1f00; /* shadow-custom */
+}
+
+/* Header container */
+.headerContainer {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 347px;
+  height: 61px;
+  background: #00000000; /* black */
+  border-radius: 0px;
+}
+
+.headerText {
+  position: absolute;
+  top: 16px;
+  left: 15px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  color: #16181dff;
+}
+
+/* Line */
+.line {
+  position: absolute;
+  top: 61px;
+  left: 0px;
+  width: 347px;
+  height: 0px;
+  border-width: 1px;
+  border-color: #e0e2e6ff;
+  border-style: solid;
+  transform: rotate(0deg);
+}
+
+/* Items */
+.item1 {
+  position: absolute;
+  top: 61px;
+  left: 0px;
+  width: 347px;
+  height: 65px;
+  background: #ffffffff;
+  border-radius: 0px;
+}
+
+.item2 {
+  position: absolute;
+  top: 126px;
+  left: 0px;
+  width: 347px;
+  height: 65px;
+  background: #ffffffff;
+  border-radius: 0px;
+}
+
+.item3 {
+  position: absolute;
+  top: 191px;
+  left: 0px;
+  width: 347px;
+  height: 64px;
+  background: #ffffffff;
+  border-radius: 0px;
+}
+
+.itemText {
+  position: absolute;
+  top: 12px;
+  left: 43px;
+  width: 254px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #16181dff;
+}
+
+/* award */
+.icon {
+  position: absolute;
+  top: 22px;
+  left: 12px;
+  width: 20px;
+  height: 20px;
+  color: #3d7af5ff;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* Divider lines between items (the design shows separators) */
+.itemLine {
+  position: absolute;
+  left: 0px;
+  width: 347px;
+  height: 0px;
+  border-width: 1px;
+  border-color: #e0e2e6ff;
+  border-style: solid;
+  transform: rotate(0deg);
+}
+
+.item1Line {
+  top: 65px;
+}
+
+.item2Line {
+  top: 65px;
+}
