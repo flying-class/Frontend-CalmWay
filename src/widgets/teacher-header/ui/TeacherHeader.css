@@ -1,0 +1,45 @@
+.header-avatar-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.header-avatar-container:hover {
+  background-color: #f3f4f6;
+}
+
+.header-avatar-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #FFEDD5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #9333EA;
+  color: #111827;
+  font-size: 18px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(147, 51, 234, 0.1);
+}
+
+.header-avatar-container:hover .header-avatar-circle {
+  transform: scale(1.05);
+  box-shadow: 0 4px 6px rgba(147, 51, 234, 0.2);
+}
+
+.header-avatar-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #4b5563;
+  transition: color 0.2s ease;
+}
+
+.header-avatar-container:hover .header-avatar-text {
+  color: #9333EA;
+}

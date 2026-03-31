@@ -4,7 +4,16 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-react-fsd</title>
+    <title>CalmWay Teacher</title>
+    <!-- Thêm Tailwind thông qua CDN cho nhanh gọn do dự án chưa setup native tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        corePlugins: {
+          preflight: false, // Tránh xung đột CSS mặc định của hệ thống
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

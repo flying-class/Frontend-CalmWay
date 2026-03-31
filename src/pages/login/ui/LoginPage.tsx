@@ -1,5 +1,9 @@
 import { LoginForm } from '@features/auth/login'
 
 export function LoginPage() {
-  return <LoginForm />
+  return (
+    <div className="login-container">
+      <LoginForm />
+    </div>
+  );
 }

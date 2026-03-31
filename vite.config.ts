@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
           target: devProxyTarget,
           changeOrigin: true,
           secure: false,
-          rewrite: (path) => path.replace(/^\/api/, ''),
+          // Đã xóa thuộc tính `rewrite` để Vite giữ nguyên đường dẫn /api/v1/... đẩy sang Backend.
         },
       },
     },
