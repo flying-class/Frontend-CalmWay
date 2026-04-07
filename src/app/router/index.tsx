@@ -12,6 +12,8 @@ import { TeacherClassesPage } from '../../pages/teacher/classes'
 import { TeacherClassDetailPage } from '../../pages/teacher/class-detail'
 import { TeacherReviewsPage } from '../../pages/teacher/reviews'
 import { TeacherStudentsPage } from '../../pages/teacher/students'
+import { TeacherFinancePage } from '../../pages/teacher/finance'
+
 export function AppRouter() {
   return (
     <Routes>
@@ -29,6 +31,7 @@ export function AppRouter() {
           <Route path="classes/:classId/detail" element={<TeacherClassDetailPage />} />
           <Route path="reviews" element={<TeacherReviewsPage />} />
           <Route path="students" element={<TeacherStudentsPage />} />
+          <Route path="finance" element={<TeacherFinancePage />} />
         </Route>
 
         {/* Nếu chưa Approved, ép truy cập màn KYC (Form / Pending) */}

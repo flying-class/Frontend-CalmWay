@@ -9,6 +9,7 @@ import { MembersTable } from '@features/teacher/members/ui/MembersTable';
 import { AddMemberForm } from '@features/teacher/members/ui/AddMemberForm';
 import toast from 'react-hot-toast';
 import * as xlsx from 'xlsx';
+import { ChatTab } from '@features/teacher/chat/ui/ChatTab';
 
 const TABS = [
   { id: 'members', label: 'Quản lý Học viên', icon: Users },
@@ -174,13 +175,10 @@ export function TeacherClassDetailPage() {
         {/* Tab Chat */}
         {activeTab === 'chat' && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-             <div className="flex flex-col items-center justify-center p-20 bg-gray-50/50 rounded-3xl border-2 border-dashed border-gray-200">
-               <MessageSquare size={60} className="text-gray-300 mb-6" />
-               <h3 className="text-2xl font-bold text-gray-700">Chat Lớp Học</h3>
-               <p className="text-gray-500 mt-2 font-medium">Bảng tin nhóm Zalo thu nhỏ sẽ được tích hợp tại đây.</p>
-             </div>
+             <ChatTab classId={classId!} />
           </motion.div>
         )}
+
 
         {/* Tab Docs */}
         {activeTab === 'docs' && (

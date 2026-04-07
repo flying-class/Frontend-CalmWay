@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchDashboardStatsApi, type DashboardStats } from '@features/teacher/dashboard/api';
 import { fetchClassesApi } from '@features/teacher/classes/api';
+import { getClassMembersApi } from '@features/teacher/members/api';
 import toast from 'react-hot-toast';
 import './TeacherDashboardPage.css';
 
@@ -26,9 +27,47 @@ export function TeacherDashboardPage() {
         
         // Trích xuất danh sách lớp
         const classesData = (classesRes as any)?.data || [];
+        
+        // Sắp xếp "Lớp học nổi bật" (Top 10 nhiều học sinh nhất)
+        const sortedClasses = [...classesData]
+          .sort((a, b) => {
+            const countA = a.enrollmentCount ?? a.currentStudents ?? a._count?.enrollments ?? a.enrollments?.length ?? 0;
+            const countB = b.enrollmentCount ?? b.currentStudents ?? b._count?.enrollments ?? b.enrollments?.length ?? 0;
+            return countB - countA;
+          })
+          .slice(0, 10);
 
         setStats(statsData);
-        setClasses(classesData);
+        
+        // Ban đầu set danh sách đã sắp xếp (có thể là 0 nếu backend không trả về count)
+        setClasses(sortedClasses);
+
+        // FEATURE: Hydrate sỉ số thực tế bằng cách gọi API lấy thành viên cho từng lớp trong Top 10
+        // Việc này đảm bảo sỉ số luôn đúng ngay cả khi API /classes không trả về count
+        try {
+          const hydratedClasses = await Promise.all(sortedClasses.map(async (cls) => {
+            try {
+              const classId = cls.id || cls._id;
+              if (!classId) return cls;
+              
+              const membersRes = await getClassMembersApi(classId);
+              const membersData = (membersRes as any)?.data || membersRes;
+              // Xử lý các cấu trúc dữ liệu trả về khác nhau từ Backend
+              const membersArray = Array.isArray(membersData) 
+                ? membersData 
+                : (membersData as any)?.data || [];
+              
+              return { ...cls, realStudentCount: membersArray.length };
+            } catch (err) {
+              console.error(`Lỗi hydrate sỉ số cho lớp:`, err);
+              return cls;
+            }
+          }));
+          setClasses([...hydratedClasses]);
+        } catch (hErr) {
+          console.error('Lỗi trong quá trình lấy sỉ số chi tiết:', hErr);
+        }
+
       } catch (err: any) {
         console.error('Lỗi khi tải Dashboard:', err);
         toast.error('Không thể tải dữ liệu Thống kê. Vui lòng thử lại!');
@@ -74,7 +113,7 @@ export function TeacherDashboardPage() {
         {loading ? (
           <div className="stats-grid">
              {/* Render Skeleton Stats */}
-             {[1, 2, 3].map((i) => (
+             {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="stat-card" style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
                    <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: '#e5e7eb', animation: 'pulse 1.5s infinite' }}></div>
                    <div style={{ flex: 1 }}>
@@ -168,7 +207,7 @@ export function TeacherDashboardPage() {
                 <div className="class-body">
                   <h3 className="class-title">{cls.title}</h3>
                   <div className="class-meta">
-                    <span>👥 {cls.enrollmentCount ?? cls._count?.enrollments ?? 0} học viên</span>
+                    <span>👥 {cls.realStudentCount ?? (cls.enrollmentCount ?? cls.currentStudents ?? cls._count?.enrollments ?? cls.enrollments?.length ?? 0)} học viên</span>
                     <span style={{ color: '#7F00FF', fontWeight: 600 }}>
                       {!cls.price || cls.price === 0 ? 'Miễn phí' : formatCurrency(cls.price)}
                     </span>
