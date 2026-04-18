@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => {
   const devProxyTarget = env.VITE_DEV_PROXY_TARGET?.trim() || 'http://localhost:3000'
 
   return {
+    envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     plugins: [react()],
     server: {
       proxy: {
@@ -20,19 +21,23 @@ export default defineConfig(({ mode }) => {
           target: devProxyTarget,
           changeOrigin: true,
           secure: false,
-          rewrite: (path) => path.replace(/^\/api/, ''),
+        },
+        '/v1': {
+          target: devProxyTarget,
+          changeOrigin: true,
+          secure: false,
         },
       },
     },
     resolve: {
       alias: {
-        '@app': path.resolve(__dirname, 'src/app'),
-        '@processes': path.resolve(__dirname, 'src/processes'),
-        '@pages': path.resolve(__dirname, 'src/pages'),
-        '@widgets': path.resolve(__dirname, 'src/widgets'),
-        '@features': path.resolve(__dirname, 'src/features'),
-        '@entities': path.resolve(__dirname, 'src/entities'),
-        '@shared': path.resolve(__dirname, 'src/shared'),
+        '@app': path.resolve(dirname, 'src/app'),
+        '@processes': path.resolve(dirname, 'src/processes'),
+        '@pages': path.resolve(dirname, 'src/pages'),
+        '@widgets': path.resolve(dirname, 'src/widgets'),
+        '@features': path.resolve(dirname, 'src/features'),
+        '@entities': path.resolve(dirname, 'src/entities'),
+        '@shared': path.resolve(dirname, 'src/shared'),
       },
     },
     test: {

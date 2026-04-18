@@ -77,7 +77,7 @@ export function ProfileSummaryCard({
         <Pencil className={styles.pencilIcon} />
       </button>
 
-      <img className={styles.image} src="/vite.svg" alt="Avatar" loading="lazy" />
+      <img className={styles.image} src="/vite.svg" alt="Ảnh đại diện" loading="lazy" />
 
       <div className={styles.name}>{name}</div>
       <div className={styles.email}>Email: {email}</div>

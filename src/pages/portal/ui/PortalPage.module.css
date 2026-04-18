@@ -1,0 +1,262 @@
+.page {
+  min-height: 100%;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(175, 220, 255, 0.44), transparent 48%),
+    radial-gradient(circle at 90% 92%, rgba(255, 225, 166, 0.36), transparent 50%),
+    linear-gradient(145deg, #f5fbff, #fffaf0);
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  width: min(860px, 100%);
+  border-radius: 1.25rem;
+  border: 1px solid #d7e2f1;
+  background: #ffffff;
+  box-shadow: 0 28px 52px rgba(16, 36, 68, 0.12);
+  padding: 1.35rem;
+}
+
+.title {
+  margin: 0;
+  color: #112447;
+}
+
+.description {
+  margin: 0.45rem 0 0;
+  color: #4a6085;
+}
+
+.metaBox {
+  margin-top: 1rem;
+  border: 1px dashed #b9cbe6;
+  border-radius: 0.9rem;
+  padding: 0.9rem;
+  background: #f7fbff;
+  display: grid;
+  gap: 0.4rem;
+  color: #26406b;
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.statusPending {
+  color: #8a5d0f;
+}
+
+.statusApproved {
+  color: #1f6f2d;
+}
+
+.statusRejected {
+  color: #8b1f1f;
+}
+
+.kycGrid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+.kycBox {
+  border: 1px solid #d4e1f3;
+  border-radius: 0.85rem;
+  background: #fbfdff;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.filterLabel {
+  color: #1f3154;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.select {
+  border: 1px solid #c6d4e9;
+  border-radius: 0.7rem;
+  padding: 0.65rem 0.78rem;
+  font-size: 0.94rem;
+  color: #102444;
+  background: #ffffff;
+}
+
+.select:focus {
+  outline: 2px solid #c5d8ff;
+  border-color: #6f97db;
+}
+
+.kycBoxTitle {
+  margin: 0;
+  color: #153563;
+  font-size: 1rem;
+}
+
+.kycHint {
+  margin: 0;
+  color: #4a6085;
+  font-size: 0.9rem;
+}
+
+.fileInput {
+  font: inherit;
+  color: #23406d;
+}
+
+.hiddenFileInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+.uploadTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  border: 1px solid #a7bfdf;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: #1f4f91;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uploadTriggerDisabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.selectedFileName {
+  margin: 0;
+  color: #2c4b7a;
+  font-size: 0.88rem;
+}
+
+.fileMeta {
+  border: 1px dashed #bfd0e9;
+  border-radius: 0.75rem;
+  background: #f5f9ff;
+  padding: 0.55rem;
+  display: grid;
+  gap: 0.3rem;
+  color: #21406e;
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.7rem;
+}
+
+.previewCard {
+  border: 1px solid #d5e2f3;
+  border-radius: 0.85rem;
+  background: linear-gradient(180deg, #ffffff, #f8fbff);
+  padding: 0.65rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.previewMedia {
+  aspect-ratio: 4 / 3;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  background: #edf4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.previewPlaceholder {
+  color: #2b4b79;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.previewBody {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.previewTitle {
+  color: #14325f;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.previewFileName {
+  color: #425d87;
+  font-size: 0.84rem;
+  word-break: break-word;
+}
+
+.previewCode {
+  margin: 0;
+  padding: 0.42rem 0.52rem;
+  border-radius: 0.6rem;
+  background: #edf4ff;
+  color: #25426f;
+  font-size: 0.74rem;
+  word-break: break-all;
+}
+
+.previewActionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.previewLink {
+  color: #1f5db8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.previewLink:hover {
+  text-decoration: underline;
+}
+
+.removeFileButton {
+  border: 1px solid #c7d5eb;
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  background: #ffffff;
+  color: #244879;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.removeFileButton:hover {
+  background: #eef5ff;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1rem;
+  }
+
+  .previewGrid {
+    grid-template-columns: 1fr;
+  }
+}

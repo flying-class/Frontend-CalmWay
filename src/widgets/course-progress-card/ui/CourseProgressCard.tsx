@@ -93,7 +93,7 @@ export function CourseProgressCard({ classEntity, subject, onContinue }: CourseP
 
       {courses.map((course, index) => (
         <div className={rowClasses[index] ?? styles.row3} key={`${course.title}-${index}`}>
-          <img className={styles.image} src="/vite.svg" alt="course" loading="lazy" />
+          <img className={styles.image} src="/vite.svg" alt="Khóa học" loading="lazy" />
           <div className={styles.courseTitle}>{course.title}</div>
           {getStatusIcon(course.progress)}
           <div className={styles.slider}>

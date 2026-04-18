@@ -12,7 +12,7 @@ export function DashboardHeader({ onSearch, onBell, avatarUrl }: DashboardHeader
   return (
     <header className={styles.container}>
       <BookOpen className={styles.bookIcon} />
-      <div className={styles.text}>Student Dashboard</div>
+      <div className={styles.text}>Bảng điều khiển học viên</div>
 
       <button
         className={styles.iconButtonSearch}
@@ -34,7 +34,7 @@ export function DashboardHeader({ onSearch, onBell, avatarUrl }: DashboardHeader
       <img
         className={styles.image}
         src={avatarUrl ?? '/vite.svg'}
-        alt="Avatar"
+        alt="Ảnh đại diện"
         loading="lazy"
       />
 
