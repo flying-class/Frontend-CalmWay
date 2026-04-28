@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { getAccessToken } from '../lib/authSession'
 
 export class HttpError extends Error {
   status: number
@@ -92,6 +93,11 @@ export function createApiClient(options: ApiClientOptions = {}) {
         Accept: 'application/json',
         ...(opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...opts.headers,
+      }
+
+      const accessToken = getAccessToken()
+      if (accessToken && !headers.Authorization) {
+        headers.Authorization = `Bearer ${accessToken}`
       }
 
       try {

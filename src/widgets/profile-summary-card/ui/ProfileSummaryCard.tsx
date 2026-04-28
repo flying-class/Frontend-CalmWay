@@ -62,10 +62,11 @@ export function ProfileSummaryCard({
   isLoading,
   error,
 }: ProfileSummaryCardProps) {
+  const resolvedName = pickNameFromStudent(student)
   const name =
-    (error ? 'Không tải được dữ liệu' : undefined) ??
+    resolvedName ??
     (isLoading ? 'Đang tải...' : undefined) ??
-    pickNameFromStudent(student) ??
+    (error ? 'Không tải được dữ liệu' : undefined) ??
     'Chưa có tên'
   const email = pickFirstString(student, ['email', 'mail']) ?? '-'
 

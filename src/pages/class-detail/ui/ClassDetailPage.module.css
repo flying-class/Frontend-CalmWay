@@ -1,0 +1,898 @@
+.page {
+  position: absolute;
+  inset: 0;
+  min-width: 1440px;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.container {
+  position: absolute;
+  top: 0;
+  left: 256px;
+  width: calc(100vw - 256px);
+  min-width: 1184px;
+  height: 64px;
+  background: var(--app-surface);
+  border-radius: 0;
+  z-index: 5;
+}
+
+.container::after {
+  content: '';
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid var(--app-border);
+}
+
+.textbox {
+  position: absolute;
+  top: 13px;
+  left: 40px;
+}
+
+.textbox input {
+  width: 384px;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border: 0;
+  border-radius: 6px;
+  background: #f1f5f999;
+  color: var(--app-text-secondary);
+  font-size: 14px;
+  line-height: 22px;
+  outline: none;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  color: var(--app-text-primary);
+}
+
+.leftIcon {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  color: #64748b;
+}
+
+.bellWrap {
+  position: absolute;
+  top: 19px;
+  left: calc(100% - 260px);
+  width: 20px;
+  height: 20px;
+}
+
+.bellButton {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.bellBadge {
+  position: absolute;
+  top: -2px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #e05269;
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+
+.rectangle {
+  position: absolute;
+  top: 19px;
+  left: calc(100% - 246px);
+  width: 8px;
+  height: 8px;
+  background: #e05269;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+}
+
+.line {
+  position: absolute;
+  top: 12px;
+  left: calc(100% - 226px);
+  width: 40px;
+  border-top: 1px solid var(--app-border);
+  transform: rotate(90deg);
+}
+
+.profile {
+  position: absolute;
+  top: 11px;
+  left: calc(100% - 206px);
+  width: 166px;
+  height: 40px;
+}
+
+.textPrimary {
+  position: absolute;
+  top: 2px;
+  left: 17px;
+  font-size: 14px;
+  line-height: 14px;
+  font-weight: 500;
+  color: #171a1f;
+}
+
+.textSecondary {
+  position: absolute;
+  top: 20px;
+  left: 27px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #64748b;
+}
+
+.avatar {
+  position: absolute;
+  top: 0;
+  left: 125px;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.avatar img {
+  width: 40px;
+  height: 40px;
+}
+
+.badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  border: 1.5px solid #ffffff;
+  opacity: 0;
+}
+
+.avatar.active .badge {
+  background: #000000;
+}
+
+.notificationPopover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 347px;
+  max-height: 300px;
+  background: var(--app-surface);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px #0000001a;
+  border: 1px solid var(--app-border);
+  z-index: 20;
+  overflow: hidden;
+}
+
+.notificationHeader {
+  padding: 14px 16px;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--app-text-primary);
+}
+
+.notificationTabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 0;
+}
+
+.notificationTab {
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-text-secondary);
+  border-radius: 999px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notificationTabActive {
+  border-color: #c6d7ff;
+  color: #3d7af5;
+  background: #edf3ff;
+}
+
+.notificationDivider {
+  border-top: 1px solid var(--app-border);
+}
+
+.notificationList {
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.notificationItem {
+  width: 100%;
+  min-height: 60px;
+  border: none;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-surface);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 10px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--app-text-primary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.notificationItemRead {
+  color: var(--app-text-muted);
+}
+
+.notificationIcon {
+  width: 18px;
+  height: 18px;
+  color: #3d7af5;
+  margin-top: 2px;
+  flex: 0 0 auto;
+}
+
+.notificationEmpty {
+  margin: 14px 16px 16px;
+  color: var(--app-text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.main {
+  position: absolute;
+  top: 64px;
+  left: 256px;
+  width: calc(100vw - 256px);
+  min-width: 1184px;
+  height: calc(100vh - 117px);
+  padding: 32px 24px 24px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.backButton {
+  width: 163px;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #171a1f;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pageTitle {
+  width: 705px;
+  margin: 24px 0 0;
+  color: #0f172a;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.lessonToolbar {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 764px;
+}
+
+.lessonSearch {
+  position: relative;
+}
+
+.lessonSearch input {
+  width: 648px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  padding: 0 12px 0 34px;
+  outline: none;
+  font-size: 14px;
+  line-height: 22px;
+  color: #64748b;
+}
+
+.lessonSearchIcon {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: #565d6d;
+}
+
+.filterButton {
+  width: 104px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.teacherAlert {
+  margin-top: 12px;
+  width: 764px;
+  min-height: 40px;
+  border: 1px solid #facc15;
+  background: #fefce8;
+  color: #854d0e;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.videoPanel {
+  margin-top: 12px;
+  width: 764px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 0 2px #171a1f14, 0 1px 2.5px #171a1f12;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+.videoPanelHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.videoPanelHeader h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.videoPanelHeader span {
+  font-size: 12px;
+  line-height: 16px;
+  color: #64748b;
+}
+
+.videoEmbedWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.videoEmbedWrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.videoFallback {
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 14px;
+  background: #f8fafc;
+}
+
+.videoFallback p {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.videoFallback a {
+  margin-top: 8px;
+  display: inline-block;
+  color: #2563eb;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.videoErrorText {
+  margin: 10px 0 0;
+  width: 764px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #b91c1c;
+}
+
+.chaptersColumn {
+  width: 764px;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chapterCard {
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 0 2px #171a1f14, 0 1px 2.5px #171a1f12;
+}
+
+.chapterHeader {
+  width: 100%;
+  min-height: 82px;
+  border: none;
+  background: transparent;
+  border-radius: 16px;
+  text-align: left;
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+}
+
+.chapterHeader h3 {
+  position: absolute;
+  top: 16px;
+  left: 17px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.lessonTag {
+  position: absolute;
+  top: 18px;
+  left: 240px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 500;
+  padding: 0 8px;
+}
+
+.chapterProgressTrack {
+  position: absolute;
+  top: 62px;
+  left: 17px;
+  width: 399px;
+  height: 6px;
+  border-radius: 3px;
+  background: #c4d6fc;
+  overflow: hidden;
+}
+
+.chapterProgressTrack span {
+  display: block;
+  height: 6px;
+  background: #3d7af5;
+}
+
+.chapterPercent {
+  position: absolute;
+  top: 57px;
+  left: 431px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.chevron {
+  position: absolute;
+  top: 31px;
+  right: 18px;
+  width: 20px;
+  height: 20px;
+  color: #94a3b8;
+}
+
+.chapterExpanded {
+  min-height: 313px;
+}
+
+.lessonList {
+  margin-top: 1px;
+}
+
+.lessonRow {
+  border-top: 1px solid #e2e8f0;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0 16px 0 24px;
+}
+
+.doneIcon,
+.todoIcon {
+  width: 20px;
+  height: 20px;
+  margin-right: 16px;
+}
+
+.doneIcon {
+  color: #22c55e;
+}
+
+.todoIcon {
+  color: #cbd5e1;
+}
+
+.lessonMeta p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.lessonSubMeta {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.lessonSubMeta b {
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.paperclipIcon {
+  margin-left: 10px;
+  color: #2563eb;
+}
+
+.actionMuted,
+.actionPrimary {
+  margin-left: auto;
+  width: 96px;
+  height: 36px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.actionMuted {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.actionPrimary {
+  background: #3d7af5;
+  color: #ffffff;
+}
+
+.progressCard {
+  position: absolute;
+  top: 92px;
+  left: 814px;
+  width: 358px;
+  height: 295px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 0 2px #171a1f14, 0 1px 2.5px #171a1f12;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.progressCard h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  color: #171a1f;
+}
+
+.progressTopRow {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.progressTopRow strong {
+  color: #3d7af5;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.totalProgressTrack {
+  margin-top: 9px;
+  width: 310px;
+  height: 8px;
+  border-radius: 4px;
+  background: #c4d6fc;
+  overflow: hidden;
+}
+
+.totalProgressTrack span {
+  display: block;
+  width: 202px;
+  height: 8px;
+  background: #3d7af5;
+}
+
+.progressHint {
+  margin: 12px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.teacherPanel {
+  margin-top: 22px;
+  position: relative;
+  width: 310px;
+  height: 117px;
+}
+
+.teacherPanel img {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.teacherPanel small {
+  position: absolute;
+  top: 17px;
+  left: 52px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.teacherPanel strong {
+  position: absolute;
+  top: 33px;
+  left: 52px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.nextLessonButton {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 309px;
+  height: 44px;
+  border-radius: 6px;
+  border: none;
+  background: #00a651;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.noticeCard {
+  position: absolute;
+  top: 403px;
+  left: 814px;
+  width: 358px;
+  min-height: 80px;
+  background: #eff6ff;
+  border-radius: 16px;
+  border: 1px solid #dbeafe;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  box-sizing: border-box;
+  color: #1e40af;
+}
+
+.noticeCard svg {
+  margin-top: 8px;
+  color: #2563eb;
+  flex: 0 0 auto;
+}
+
+.noticeCard p {
+  margin: 0;
+  width: 298px;
+  font-size: 14px;
+  line-height: 23px;
+  color: #1e40af;
+}
+
+@media (max-width: 1440px) {
+  .page {
+    min-width: 0;
+  }
+
+  .container,
+  .main {
+    min-width: 0;
+    width: calc(100vw - 256px);
+  }
+
+  .pageTitle {
+    width: calc(100vw - 770px);
+    min-width: 440px;
+  }
+
+  .lessonSearch input {
+    width: calc(100vw - 830px);
+    min-width: 300px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .main {
+    position: static;
+    margin-left: 256px;
+    width: auto;
+    height: auto;
+    min-height: calc(100vh - 117px);
+    padding: 20px 16px 90px;
+  }
+
+  .container {
+    width: calc(100vw - 256px);
+  }
+
+  .pageTitle {
+    width: 100%;
+    min-width: 0;
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .lessonToolbar {
+    flex-wrap: wrap;
+  }
+
+  .teacherAlert,
+  .videoPanel,
+  .videoErrorText {
+    width: 100%;
+  }
+
+  .lessonSearch {
+    width: 100%;
+  }
+
+  .lessonSearch input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .chaptersColumn {
+    width: 100%;
+  }
+
+  .progressCard,
+  .noticeCard {
+    position: static;
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  .progressCard {
+    height: auto;
+  }
+
+  .totalProgressTrack,
+  .teacherPanel,
+  .nextLessonButton {
+    width: 100%;
+  }
+
+  .noticeCard p {
+    width: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding-top: 84px;
+  }
+
+  .container {
+    left: 0;
+    width: 100%;
+  }
+
+  .textbox {
+    left: 16px;
+  }
+
+  .textbox input {
+    width: 240px;
+  }
+
+  .bellWrap {
+    left: calc(100% - 220px);
+  }
+
+  .rectangle {
+    left: calc(100% - 206px);
+  }
+
+  .line {
+    left: calc(100% - 190px);
+  }
+
+  .profile {
+    left: calc(100% - 176px);
+  }
+}

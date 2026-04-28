@@ -1,0 +1,682 @@
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  min-width: 1440px;
+  min-height: 987px;
+  background: var(--app-surface-soft);
+}
+
+.container {
+  position: absolute;
+  top: 0;
+  left: 256px;
+  width: calc(100vw - 256px);
+  min-width: 1184px;
+  height: 64px;
+  background: var(--app-surface);
+  border-radius: 0;
+  z-index: 5;
+}
+
+.textbox {
+  position: absolute;
+  top: 13px;
+  left: 40px;
+  opacity: 1;
+}
+
+.textbox input {
+  width: 384px;
+  height: 36px;
+  padding-left: 34px;
+  padding-right: 12px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--app-text-secondary);
+  background: #f3f4f680;
+  border-radius: 6px;
+  border-width: 0;
+  border-style: solid;
+  outline: none;
+}
+
+.textbox input:hover,
+.textbox input:focus,
+.textbox input:disabled {
+  background: #f3f4f680;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  color: var(--app-text-primary);
+  stroke: currentColor;
+  fill: none;
+}
+
+.leftIcon {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  color: var(--app-text-secondary);
+}
+
+.bellWrap {
+  position: absolute;
+  top: 19px;
+  left: calc(100% - 260px);
+  width: 20px;
+  height: 20px;
+}
+
+.bellButton {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.bellBadge {
+  position: absolute;
+  top: -2px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #e05269;
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+
+.rectangle {
+  position: absolute;
+  top: 19px;
+  left: calc(100% - 246px);
+  width: 8px;
+  height: 8px;
+  background: #e05269;
+  border-radius: 9999px;
+  border-width: 2px;
+  border-color: #ffffff;
+  border-style: solid;
+}
+
+.line {
+  position: absolute;
+  top: 12px;
+  left: calc(100% - 226px);
+  width: 40px;
+  height: 0;
+  border-width: 1px;
+  border-color: var(--app-border);
+  border-style: solid;
+  transform: rotate(90deg);
+}
+
+.profile {
+  position: absolute;
+  top: 11px;
+  left: calc(100% - 206px);
+  width: 166px;
+  height: 40px;
+}
+
+.textPrimary {
+  position: absolute;
+  top: 2px;
+  left: 17px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--app-text-primary);
+}
+
+.textSecondary {
+  position: absolute;
+  top: 20px;
+  left: 27px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--app-text-secondary);
+}
+
+.avatar {
+  position: absolute;
+  top: 0;
+  left: 125px;
+  width: 40px;
+  height: 40px;
+  background: #ffe3e5;
+  opacity: 1;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.avatar img {
+  width: 40px;
+  height: 40px;
+}
+
+.badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  border-width: 1.5px;
+  border-color: #ffffff;
+  border-style: solid;
+  opacity: 0;
+}
+
+.avatar.active .badge,
+.avatar.inactive .badge,
+.avatar.idle .badge,
+.avatar.do_not_disturb .badge {
+  background: #000000;
+}
+
+.container::after {
+  content: '';
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  height: 0;
+  border-width: 1px;
+  border-color: var(--app-border);
+  border-style: solid;
+}
+
+.notificationPopover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 347px;
+  max-height: 300px;
+  background: var(--app-surface);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px #0000001a;
+  border: 1px solid var(--app-border);
+  z-index: 20;
+  overflow: hidden;
+}
+
+.notificationHeader {
+  padding: 14px 16px;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--app-text-primary);
+}
+
+.notificationTabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 0;
+}
+
+.notificationTab {
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-text-secondary);
+  border-radius: 999px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notificationTabActive {
+  border-color: #c6d7ff;
+  color: #3d7af5;
+  background: #edf3ff;
+}
+
+.notificationDivider {
+  border-top: 1px solid var(--app-border);
+}
+
+.notificationList {
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.notificationItem {
+  width: 100%;
+  min-height: 60px;
+  border: none;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-surface);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 10px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--app-text-primary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.notificationItemRead {
+  color: var(--app-text-muted);
+}
+
+.notificationIcon {
+  width: 18px;
+  height: 18px;
+  color: #3d7af5;
+  margin-top: 2px;
+  flex: 0 0 auto;
+}
+
+.notificationEmpty {
+  margin: 14px 16px 16px;
+  color: var(--app-text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.main {
+  position: absolute;
+  top: 64px;
+  left: 256px;
+  width: calc(100vw - 256px);
+  height: calc(100vh - 64px - 53px);
+  min-width: 1184px;
+  padding: 32px 40px 24px;
+  box-sizing: border-box;
+  overflow: auto;
+  background: #f6f8fc;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 276px;
+  background: #f1f5fe;
+  border-radius: 16px;
+  border-width: 1px;
+  border-color: #3d7af51a;
+  border-style: solid;
+}
+
+.tag {
+  position: absolute;
+  top: 37px;
+  left: 33px;
+  width: 118px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.tagItem {
+  height: 20px;
+  padding-left: 8px;
+  padding-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #3d7af5;
+  background: #3d7af51a;
+}
+
+.heroTitle {
+  position: absolute;
+  top: 72px;
+  left: 33px;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 700;
+  color: var(--app-text-primary);
+}
+
+.heroText {
+  position: absolute;
+  top: 122px;
+  left: 33px;
+  width: 650px;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  color: var(--app-text-secondary);
+}
+
+.primaryButton {
+  position: absolute;
+  top: 202px;
+  left: 33px;
+  width: 152px;
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  color: #ffffff;
+  background: #3d7af5;
+  opacity: 1;
+  border-radius: 6px;
+  border: none;
+  box-shadow: 0 0 2px #171a1f14, 0 1px 2.5px #171a1f12;
+  cursor: pointer;
+}
+
+.primaryButton:disabled {
+  opacity: 0.4;
+}
+
+.secondaryButton {
+  position: absolute;
+  top: 202px;
+  left: 200px;
+  width: 120px;
+  height: 40px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--app-text-primary);
+  background: var(--app-surface);
+  opacity: 1;
+  border-radius: 6px;
+  border-width: 1px;
+  border-color: var(--app-border);
+  border-style: solid;
+  cursor: pointer;
+}
+
+.secondaryButton:disabled {
+  opacity: 0.4;
+}
+
+.heroImage {
+  position: absolute;
+  top: 47px;
+  right: 23px;
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.quickStats {
+  margin-top: 31px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.quickStatCard {
+  position: relative;
+  width: 100%;
+  height: 78px;
+  background: var(--app-surface);
+  border-width: 1px;
+  border-color: var(--app-border);
+  border-style: solid;
+  border-radius: 6px;
+}
+
+.quickStatIconBox {
+  position: absolute;
+  top: 21px;
+  left: 17px;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quickStatIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.orange {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.quickStatLabel {
+  position: absolute;
+  top: 16px;
+  left: 69px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--app-text-secondary);
+}
+
+.quickStatValue {
+  position: absolute;
+  top: 32px;
+  left: 69px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--app-text-primary);
+}
+
+.subjectSection {
+  margin-top: 16px;
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--app-text-primary);
+}
+
+.sectionHead p {
+  margin: 6px 0 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--app-text-secondary);
+}
+
+.filters {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.filters button {
+  border: 1px solid #d6dbe7;
+  background: var(--app-surface);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #586172;
+  cursor: pointer;
+}
+
+.filters .filterActive {
+  background: #ecf2ff;
+  color: #3d7af5;
+  border-color: #cbd8ff;
+}
+
+.grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 258px);
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  width: 258px;
+  height: 226px;
+  background: var(--app-surface);
+  border-radius: 10px;
+  border-width: 1px;
+  border-color: var(--app-border);
+  border-style: solid;
+  box-shadow: 0 0 2px #171a1f14, 0 1px 2.5px #171a1f12;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px #171a1f1c;
+}
+
+.cardIconBox {
+  position: absolute;
+  top: 21px;
+  left: 21px;
+  width: 48px;
+  height: 48px;
+  background: #f1f5fe;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardIcon {
+  width: 24px;
+  height: 24px;
+  color: #3d7af5;
+}
+
+.cardTag {
+  position: absolute;
+  top: 21px;
+  left: 151px;
+  width: 86px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardTagItem {
+  height: 22px;
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 9999px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 400;
+  background: #f3f4f680;
+  color: var(--app-text-secondary);
+}
+
+.cardTitle {
+  position: absolute;
+  top: 84px;
+  left: 21px;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--app-text-primary);
+}
+
+.cardBody {
+  position: absolute;
+  top: 121px;
+  left: 21px;
+  width: 216px;
+  height: 40px;
+}
+
+.cardBody p {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--app-text-secondary);
+}
+
+@media (max-width: 1600px) {
+  .quickStats,
+  .grid {
+    gap: 16px;
+  }
+
+  .quickStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .quickStatCard,
+  .card {
+    width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
