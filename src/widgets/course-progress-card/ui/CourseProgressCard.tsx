@@ -8,12 +8,14 @@ export type CourseProgressCardProps = {
   classEntity?: unknown
   subject?: unknown
   onContinue?: (index: number) => void
+  courses?: CourseViewItem[]
 }
 
 type CourseViewItem = {
   title: string
   meta: string
   progress: number
+  image?: string
 }
 
 function extractCourses(classEntity: unknown, subject: unknown): CourseViewItem[] {
@@ -59,7 +61,6 @@ function extractCourses(classEntity: unknown, subject: unknown): CourseViewItem[
             progress: [75, 40, 0][index] ?? 0,
           }
         })
-        .slice(0, 3)
 
       if (mapped.length > 0) return mapped
     }
@@ -74,9 +75,10 @@ function extractCourses(classEntity: unknown, subject: unknown): CourseViewItem[
   ]
 }
 
-export function CourseProgressCard({ classEntity, subject, onContinue }: CourseProgressCardProps) {
-  const courses = extractCourses(classEntity, subject)
-  const rowClasses = [styles.row1, styles.row2, styles.row3]
+export function CourseProgressCard({ classEntity, subject, onContinue, courses: incomingCourses }: CourseProgressCardProps) {
+  const courses = incomingCourses && incomingCourses.length > 0
+    ? incomingCourses
+    : extractCourses(classEntity, subject)
 
   const getStatusIcon = (progress: number) => {
     if (progress >= 70) return <CircleCheck className={styles.statusIconDark} />
@@ -91,24 +93,26 @@ export function CourseProgressCard({ classEntity, subject, onContinue }: CourseP
         <div className={styles.headerLine} />
       </div>
 
-      {courses.map((course, index) => (
-        <div className={rowClasses[index] ?? styles.row3} key={`${course.title}-${index}`}>
-          <img className={styles.image} src="/vite.svg" alt="course" loading="lazy" />
-          <div className={styles.courseTitle}>{course.title}</div>
-          {getStatusIcon(course.progress)}
-          <div className={styles.slider}>
-            <div className={styles.track}>
-              <div className={styles.active} style={{ width: `${(435 * course.progress) / 100}px` }} />
+      <div className={styles.rowsWrapper}>
+        {courses.map((course, index) => (
+          <div className={styles.row} key={`${course.title}-${index}`}>
+            <img className={styles.image} src={course.image ?? '/vite.svg'} alt="course" loading="lazy" />
+            <div className={styles.courseTitle}>{course.title}</div>
+            {getStatusIcon(course.progress)}
+            <div className={styles.slider}>
+              <div className={styles.track}>
+                <div className={styles.active} style={{ width: `${(435 * course.progress) / 100}px` }} />
+              </div>
             </div>
+            <div className={styles.metaText}>{course.meta}</div>
+            <button className={styles.cta} type="button" onClick={() => onContinue?.(index)}>
+              <BookOpen className={styles.buttonIcon} />
+              <div className={styles.ctaText}>Tiếp tục học</div>
+            </button>
+            {index < courses.length - 1 ? <div className={styles.rowLine} /> : null}
           </div>
-          <div className={styles.metaText}>{course.meta}</div>
-          <button className={styles.cta} type="button" onClick={() => onContinue?.(index)}>
-            <BookOpen className={styles.buttonIcon} />
-            <div className={styles.ctaText}>Tiếp tục học</div>
-          </button>
-          {index < courses.length - 1 && index < 2 ? <div className={styles.rowLine} /> : null}
-        </div>
-      ))}
+        ))}
+      </div>
     </section>
   )
 }

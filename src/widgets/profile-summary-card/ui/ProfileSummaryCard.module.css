@@ -5,7 +5,7 @@
   left: 48px;
   width: 347px;
   height: 188px;
-  background: #ffffffff; /* white */
+  background: var(--app-surface);
   border-radius: 12px;
   box-shadow: 0px 2px 4px #00000012, 0px 0px 0px #171a1f00; /* shadow-custom */
 }
@@ -18,7 +18,7 @@
   font-size: 20px;
   line-height: 28px;
   font-weight: 600;
-  color: #16181dff;
+  color: var(--app-text-primary);
 }
 
 /* Image */
@@ -42,7 +42,7 @@
   font-size: 18px;
   line-height: 28px;
   font-weight: 600;
-  color: #16181dff;
+  color: var(--app-text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -57,7 +57,7 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
-  color: #575e6bff;
+  color: var(--app-text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -70,10 +70,10 @@
   left: 286px;
   width: 36px;
   height: 36px;
-  background: #ffffffff; /* white */
+  background: var(--app-surface);
   border-radius: 10px;
   border-width: 1px;
-  border-color: #bec2caff;
+  border-color: var(--app-border);
   border-style: solid;
   box-shadow: 0px 2px 4px #00000012, 0px 0px 0px #171a1f00; /* shadow-custom */
   padding: 0;
@@ -87,7 +87,7 @@
   left: 10px;
   width: 16px;
   height: 16px;
-  color: #16181dff;
+  color: var(--app-text-primary);
   stroke: currentColor;
   fill: none;
 }

@@ -11,42 +11,77 @@ import {
 } from 'lucide-react'
 
 export type SidebarProps = {
+  activeItem?: 'dashboard' | 'courses' | 'subjects' | 'tasks' | 'stats' | 'settings'
+  onDashboard?: () => void
+  onCourses?: () => void
+  onSubjects?: () => void
+  onTasks?: () => void
+  onStats?: () => void
   onLogout?: () => void
   onSettings?: () => void
 }
 
-export function Sidebar({ onLogout, onSettings }: SidebarProps) {
+export function Sidebar({
+  activeItem = 'dashboard',
+  onDashboard,
+  onCourses,
+  onSubjects,
+  onTasks,
+  onStats,
+  onLogout,
+  onSettings,
+}: SidebarProps) {
+  const itemClass = (key: SidebarProps['activeItem']) =>
+    `${styles.navButton} ${activeItem === key ? styles.navButtonActive : ''}`
+
   return (
     <aside className={styles.container}>
-      <div className={styles.brand}>Student Dashboard</div>
+      <div className={styles.brand}>Bảng điều khiển</div>
 
-      <div className={styles.activeItem}>
-        <Home className={styles.houseIcon} />
-        <div className={styles.activeText}>Dashboard</div>
-      </div>
+      <nav className={styles.nav} aria-label="Menu chính">
+        <button className={itemClass('dashboard')} type="button" onClick={onDashboard}>
+          <Home className={styles.navIcon} />
+          <span>Bảng điều khiển</span>
+        </button>
 
-      <Book className={styles.bookIcon} />
-      <div className={styles.coursesText}>Courses</div>
+        <button className={itemClass('courses')} type="button" onClick={onCourses}>
+          <Book className={styles.navIcon} />
+          <span>Lớp học</span>
+        </button>
 
-      <GraduationCap className={styles.gradIcon} />
-      <div className={styles.gradesText}>Grades</div>
+        <button className={itemClass('subjects')} type="button" onClick={onSubjects}>
+          <GraduationCap className={styles.navIcon} />
+          <span>Môn học</span>
+        </button>
 
-      <ListTodo className={styles.todoIcon} />
-      <div className={styles.todoText}>To-Do List</div>
+        <button className={itemClass('tasks')} type="button" onClick={onTasks}>
+          <ListTodo className={styles.navIcon} />
+          <span>Bài tập</span>
+        </button>
 
-      <ChartNoAxesColumn className={styles.statsIcon} />
-      <div className={styles.statsText}>Stats</div>
+        <button className={itemClass('stats')} type="button" onClick={onStats}>
+          <ChartNoAxesColumn className={styles.navIcon} />
+          <span>Thống kê</span>
+        </button>
+      </nav>
 
       <div className={styles.bottomContainer}>
         <div className={styles.bottomLine} />
 
-        <button className={styles.settingsButton} type="button" aria-label="Settings" onClick={onSettings} />
-        <Settings className={styles.settingsIcon} />
-        <div className={styles.settingsText}>Settings</div>
+        <button
+          className={`${styles.bottomButton} ${activeItem === 'settings' ? styles.bottomButtonActive : ''}`}
+          type="button"
+          aria-label="Cài đặt"
+          onClick={onSettings}
+        >
+          <Settings className={styles.bottomIcon} />
+          <span>Cài đặt</span>
+        </button>
 
-        <button className={styles.logoutButton} type="button" aria-label="Log Out" onClick={onLogout} />
-        <LogOut className={styles.logoutIcon} />
-        <div className={styles.logoutText}>Log Out</div>
+        <button className={styles.bottomButton} type="button" aria-label="Đăng xuất" onClick={onLogout}>
+          <LogOut className={styles.bottomIcon} />
+          <span>Đăng xuất</span>
+        </button>
       </div>
 
       <div className={styles.rightLine} />

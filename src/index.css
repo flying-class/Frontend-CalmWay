@@ -6,6 +6,13 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --app-bg: #f3f4f6;
+  --app-surface: #ffffff;
+  --app-surface-soft: #fafafb;
+  --app-border: #dee1e6;
+  --app-text-primary: #16181d;
+  --app-text-secondary: #565d6d;
+  --app-text-muted: #6f7786;
 }
 
 html,
@@ -17,8 +24,24 @@ body,
 
 body {
   margin: 0;
-  background: #f3f4f6;
-  color: #16181d;
+  background: var(--app-bg);
+  color: var(--app-text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+:root[data-theme='dark'] body {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+:root[data-theme='dark'] {
+  --app-bg: #0f172a;
+  --app-surface: #111827;
+  --app-surface-soft: #0b1220;
+  --app-border: #243244;
+  --app-text-primary: #e5e7eb;
+  --app-text-secondary: #c3cbd8;
+  --app-text-muted: #94a3b8;
 }
 
 a {

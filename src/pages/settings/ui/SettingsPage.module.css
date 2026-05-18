@@ -1,0 +1,680 @@
+.page {
+  position: absolute;
+  inset: 0;
+  min-width: 1440px;
+  min-height: 100vh;
+  background: var(--app-surface-soft);
+}
+
+.container {
+  position: absolute;
+  top: 0;
+  left: 256px;
+  width: calc(100vw - 256px);
+  min-width: 1184px;
+  height: 64px;
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
+  z-index: 5;
+}
+
+.textbox {
+  position: absolute;
+  top: 13px;
+  left: 40px;
+}
+
+.textbox input {
+  width: 320px;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  font-size: 14px;
+  color: var(--app-text-secondary);
+  background: #f3f4f680;
+  border: 0;
+  border-radius: 6px;
+  outline: none;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  color: var(--app-text-primary);
+}
+
+.leftIcon {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  color: var(--app-text-secondary);
+}
+
+.bellButton {
+  position: absolute;
+  top: 19px;
+  left: calc(100% - 260px);
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.bellBadge {
+  position: absolute;
+  top: -2px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #e05269;
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+
+.line {
+  position: absolute;
+  top: 12px;
+  left: calc(100% - 226px);
+  width: 40px;
+  border-top: 1px solid var(--app-border);
+  transform: rotate(90deg);
+}
+
+.profile {
+  position: absolute;
+  top: 11px;
+  left: calc(100% - 206px);
+  width: 166px;
+  height: 40px;
+}
+
+.textPrimary {
+  position: absolute;
+  top: 2px;
+  left: 17px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--app-text-primary);
+}
+
+.textSecondary {
+  position: absolute;
+  top: 20px;
+  left: 27px;
+  font-size: 11px;
+  color: var(--app-text-secondary);
+}
+
+.avatar {
+  position: absolute;
+  top: 0;
+  left: 125px;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.avatar img {
+  width: 40px;
+  height: 40px;
+}
+
+.badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  border: 1.5px solid #fff;
+  opacity: 0;
+}
+
+.main {
+  position: absolute;
+  top: 64px;
+  left: 256px;
+  width: calc(100vw - 256px);
+  min-width: 1184px;
+  height: calc(100vh - 117px);
+  overflow: auto;
+  padding: 24px 0 20px;
+  box-sizing: border-box;
+}
+
+.intro h1 {
+  margin: 0 0 0 64px;
+  font-size: 42px;
+  line-height: 48px;
+  color: var(--app-text-primary);
+}
+
+.intro p {
+  margin: 8px 0 0 64px;
+  color: var(--app-text-muted);
+  font-size: 14px;
+}
+
+.contentGrid {
+  margin-top: 20px;
+  margin-left: 64px;
+  width: calc(100% - 184px);
+  display: grid;
+  grid-template-columns: 294px minmax(619px, 1fr);
+  grid-template-areas:
+    'profile theme'
+    'wallet notifications'
+    '. privacy';
+  gap: 8px 24px;
+  align-items: start;
+}
+
+.profileCard,
+.themeCard,
+.walletCard,
+.settingsCard,
+.settingsCardWide {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  box-shadow: 0 0 2px #171a1f14, 0 1px 2.5px #171a1f12;
+}
+
+.profileCard {
+  grid-area: profile;
+  width: 294px;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.userCardTop {
+  background: linear-gradient(122deg, var(--app-surface-soft) 0%, var(--app-surface) 100%);
+  text-align: center;
+  padding: 24px 20px 17px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.userCardTop img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #e7effa;
+  box-shadow: 0 0 2px #171a1f14, 0 2px 4px #171a1f17;
+}
+
+.userCardTop h3 {
+  margin: 14px 0 4px;
+  font-size: 30px;
+  line-height: 36px;
+  color: var(--app-text-primary);
+}
+
+.userCardTop p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #3d7af5;
+}
+
+.secondaryBtn {
+  margin: 24px;
+  width: calc(100% - 48px);
+  height: 40px;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: var(--app-surface);
+  font-weight: 500;
+  color: var(--app-text-primary);
+  cursor: pointer;
+}
+
+.themeCard,
+.settingsCard,
+.settingsCardWide {
+  padding: 20px 24px;
+}
+
+.themeCard {
+  grid-area: theme;
+  width: 100%;
+  min-height: 248px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.themeOptions {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.themeLight,
+.themeDark {
+  height: 150px;
+  border-radius: 10px;
+  border: 1px solid var(--app-border);
+  background: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  color: transparent;
+  overflow: hidden;
+}
+
+.themeOptionActive {
+  border-color: #3d7af5;
+  box-shadow: 0 0 0 1px #3d7af533;
+}
+
+.themeDark {
+  background: #0f172a;
+  border-color: #0f172a;
+}
+
+.themePreviewLineLong {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 214px;
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+
+.themePreviewLineShort {
+  position: absolute;
+  top: 28px;
+  left: 40px;
+  width: 160px;
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+
+.themePreviewLineMid {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  width: 214px;
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+
+.themePreviewSquare {
+  position: absolute;
+  top: 28px;
+  left: 12px;
+  width: 24px;
+  height: 24px;
+  background: #3d7af533;
+  border-radius: 6px;
+}
+
+.themeSelected {
+  position: absolute;
+  top: 32px;
+  right: 16px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #3d7af5;
+  box-shadow: 0 0 2px #171a1f14, 0 1px 2.5px #171a1f12;
+}
+
+.themeSelectedIcon {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 12px;
+  height: 12px;
+  color: #ffffff;
+  stroke: currentColor;
+}
+
+.themeDarkLineLong {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 121px;
+  height: 8px;
+  background: #334155;
+  border-radius: 9999px;
+}
+
+.themeDarkLineShort {
+  position: absolute;
+  top: 28px;
+  left: 40px;
+  width: 214px;
+  height: 8px;
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+.themeDarkLineMid {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  width: 160px;
+  height: 8px;
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+.themeDarkSquare {
+  position: absolute;
+  top: 28px;
+  left: 12px;
+  width: 24px;
+  height: 24px;
+  background: #1d4ed8;
+  border-radius: 6px;
+}
+
+.themeLabels {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.themeLabel {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: var(--app-text-primary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.themeLabelActive {
+  color: #3d7af5;
+  font-weight: 700;
+}
+
+.themeLabel svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cardHintRow {
+  margin-top: 14px;
+  padding: 12px 0 0;
+  border-top: 1px solid #edf0f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardHint {
+  margin-top: 0;
+  padding: 0;
+  border-top: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: #565d6d;
+  font-style: italic;
+}
+
+.quickSaveBtn {
+  border: none;
+  background: transparent;
+  color: #3d7af5;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.walletCard {
+  grid-area: wallet;
+  width: 294px;
+  min-height: 272px;
+  padding: 24px;
+  background: #f1f5fe;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin-top: 2px;
+}
+
+.walletDecoration {
+  position: absolute;
+  top: -14px;
+  right: -8px;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.walletBgIcon {
+  width: 104px;
+  height: 104px;
+  color: #3d7af533;
+  stroke: currentColor;
+  fill: none;
+}
+
+.badgeNew {
+  display: inline-block;
+  padding: 0 6px;
+  height: 20px;
+  line-height: 20px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #3d7af5;
+}
+
+.walletCard h4 {
+  margin: 14px 0 6px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.walletCard p {
+  margin: 0;
+  color: #565d6d;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.money {
+  margin: 14px 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  color: #19191f;
+}
+
+.money small {
+  font-size: 12px;
+  color: #565d6d;
+}
+
+.primaryBtn {
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  background: #3d7af5;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 0 2px #171a1f14, 0 1px 2.5px #171a1f12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.primaryBtnIcon {
+  width: 16px;
+  height: 16px;
+  color: #ffffff;
+  stroke: currentColor;
+  fill: none;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  color: #1c2433;
+}
+
+.cardHeader svg {
+  color: #3d7af5;
+}
+
+.settingsCard {
+  grid-area: notifications;
+  width: 100%;
+  min-height: 262px;
+  border-radius: 10px;
+}
+
+.settingList {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.settingRow:last-child {
+  border-bottom: 0;
+}
+
+.settingIcon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--app-text-secondary);
+}
+
+.settingInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settingInfo strong {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--app-text-primary);
+}
+
+.settingInfo span {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--app-text-secondary);
+}
+
+.switch {
+  width: 44px;
+  height: 24px;
+  border: none;
+  border-radius: 999px;
+  background: #c6cbd4;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.switchThumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.18s ease;
+}
+
+.switchOn {
+  background: #3d7af5;
+}
+
+.switchOn .switchThumb {
+  transform: translateX(20px);
+}
+
+.settingsCardWide {
+  grid-area: privacy;
+  width: 100%;
+  min-height: 178px;
+  border-radius: 10px;
+}
+
+.actions {
+  margin-top: 20px;
+  margin-left: 382px;
+  margin-right: 120px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.resetBtn,
+.saveBtn {
+  height: 36px;
+  width: 164px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 12px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.resetBtn {
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-text-primary);
+}
+
+.saveBtn {
+  border: none;
+  background: #3d7af5;
+  color: #ffffff;
+}
