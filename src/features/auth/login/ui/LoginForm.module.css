@@ -204,6 +204,23 @@
   box-shadow: none;
 }
 
+.devAdminButton {
+  width: 100%;
+  height: 40px;
+  margin-top: 12px;
+  border: 1px solid #d9dfe8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1f3a6b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.devAdminButton:hover {
+  background: #f6f8fc;
+}
+
 @media (max-width: 980px) {
   .layout {
     grid-template-columns: 1fr;

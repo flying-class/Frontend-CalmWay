@@ -1,89 +1,90 @@
 import { useState } from 'react'
-import { HttpError } from '@shared/api'
-import { saveAuthSession } from '@shared/lib/authSession'
 
-import { login, register } from '../api/authApi'
+import { HttpError } from '@shared/api'
+
+import { loginRequest, registerRequest } from '../../api/authApi'
+import { writeAuthSession } from '../../model/storage'
 
 type LoginPayload = {
-	email: string
-	password: string
+  email: string
+  password: string
 }
 
 type RegisterPayload = {
-	email: string
-	password: string
-	fullName?: string
+  email: string
+  password: string
+  fullName: string
 }
 
 function readErrorMessage(error: unknown): string {
-	if (error instanceof HttpError) {
-		const body = error.body as Record<string, unknown> | undefined
-		const fromBody = body?.message
-		if (Array.isArray(fromBody)) return fromBody.join(', ')
-		if (typeof fromBody === 'string') return fromBody
-		return `Yêu cầu thất bại (${error.status})`
-	}
+  if (error instanceof HttpError) {
+    const body = error.body as Record<string, unknown> | undefined
+    const fromBody = body?.message
+    if (Array.isArray(fromBody)) return fromBody.join(', ')
+    if (typeof fromBody === 'string') return fromBody
+    return `Yeu cau that bai (${error.status})`
+  }
 
-	if (error instanceof Error) return error.message
-	return 'Đã xảy ra lỗi không xác định'
+  if (error instanceof Error) return error.message
+  return 'Da xay ra loi khong xac dinh'
 }
 
 export function useLogin() {
-	const [isSubmitting, setIsSubmitting] = useState(false)
-	const [errorMessage, setErrorMessage] = useState<string | null>(null)
-	const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [successMessage, setSuccessMessage] = useState<string | null>(null)
 
-	const clearFeedback = () => {
-		setErrorMessage(null)
-		setSuccessMessage(null)
-	}
+  const clearFeedback = () => {
+    setErrorMessage(null)
+    setSuccessMessage(null)
+  }
 
-	const submitLogin = async (payload: LoginPayload): Promise<boolean> => {
-		setIsSubmitting(true)
-		setErrorMessage(null)
-		setSuccessMessage(null)
+  const submitLogin = async (payload: LoginPayload): Promise<boolean> => {
+    setIsSubmitting(true)
+    setErrorMessage(null)
+    setSuccessMessage(null)
 
-		try {
-			const data = await login(payload)
-			if (data && typeof data === 'object') {
-				saveAuthSession(data as Record<string, unknown>)
-			}
-			setSuccessMessage('Đăng nhập thành công')
-			return true
-		} catch (error) {
-			setErrorMessage(readErrorMessage(error))
-			return false
-		} finally {
-			setIsSubmitting(false)
-		}
-	}
+    try {
+      const session = await loginRequest(payload)
+      writeAuthSession(session)
+      setSuccessMessage('Dang nhap thanh cong')
+      return true
+    } catch (error) {
+      setErrorMessage(readErrorMessage(error))
+      return false
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
-	const submitRegister = async (payload: RegisterPayload): Promise<boolean> => {
-		setIsSubmitting(true)
-		setErrorMessage(null)
-		setSuccessMessage(null)
+  const submitRegister = async (payload: RegisterPayload): Promise<boolean> => {
+    setIsSubmitting(true)
+    setErrorMessage(null)
+    setSuccessMessage(null)
 
-		try {
-			const data = await register(payload)
-			if (data && typeof data === 'object') {
-				saveAuthSession(data as Record<string, unknown>)
-			}
-			setSuccessMessage('Đăng ký thành công, vui lòng đăng nhập')
-			return true
-		} catch (error) {
-			setErrorMessage(readErrorMessage(error))
-			return false
-		} finally {
-			setIsSubmitting(false)
-		}
-	}
+    try {
+      await registerRequest({
+        email: payload.email,
+        password: payload.password,
+        fullName: payload.fullName,
+        role: 'STUDENT',
+      })
+      setSuccessMessage('Dang ky thanh cong, vui long dang nhap')
+      return true
+    } catch (error) {
+      setErrorMessage(readErrorMessage(error))
+      return false
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
-	return {
-		isSubmitting,
-		errorMessage,
-		successMessage,
-		clearFeedback,
-		submitLogin,
-		submitRegister,
-	}
+  return {
+    isSubmitting,
+    errorMessage,
+    successMessage,
+    clearFeedback,
+    submitLogin,
+    submitRegister,
+  }
 }

@@ -4,12 +4,27 @@ import { useState, type FormEvent } from 'react'
 import { Lock, Mail, User } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
+import { writeAuthSession } from '../../model/storage'
 import { useLogin } from '../model/useLogin'
 
 export function LoginForm() {
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const navigate = useNavigate()
   const { isSubmitting, errorMessage, successMessage, clearFeedback, submitLogin, submitRegister } = useLogin()
+  const canUseDevAdmin = import.meta.env.DEV
+
+  const handleDevAdminLogin = () => {
+    writeAuthSession({
+      accessToken: 'dev-admin-token',
+      user: {
+        id: 'dev-admin',
+        email: 'admin@flyingclass.dev',
+        fullName: 'Dev Admin',
+        role: 'ADMIN',
+      },
+    })
+    navigate('/admin/kyc', { replace: true })
+  }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -34,7 +49,7 @@ export function LoginForm() {
       return
     }
 
-    submitRegister({ email, password, fullName: fullName || undefined }).then((ok) => {
+    submitRegister({ email, password, fullName }).then((ok) => {
       if (!ok) return
       setMode('login')
       form.reset()
@@ -151,6 +166,12 @@ export function LoginForm() {
               {isSubmitting ? 'Đang xử lý...' : isLogin ? 'Vào bảng điều khiển' : 'Tạo tài khoản'}
             </button>
           </form>
+
+          {canUseDevAdmin && (
+            <button type="button" className={styles.devAdminButton} onClick={handleDevAdminLogin}>
+              Vào cổng admin dev
+            </button>
+          )}
         </article>
       </section>
     </div>

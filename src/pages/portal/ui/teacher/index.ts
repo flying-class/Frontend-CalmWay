@@ -1,0 +1,7 @@
+﻿export * from './TeacherAiAssistantPage'
+export * from './TeacherClassesPage'
+export * from './TeacherMediaLibraryPage'
+export * from './TeacherNewsPage'
+export * from './TeacherOverviewPage'
+export * from './TeacherStudentsPage'
+export * from './TeacherProfilePage'

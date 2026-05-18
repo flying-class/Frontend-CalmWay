@@ -35,5 +35,6 @@
       "@shared/*": ["shared/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/flying-class-frontend-PhucLong-admin-portal"]
 }
